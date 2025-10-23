@@ -1,0 +1,73 @@
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.navList {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.navLink {
+  text-decoration: none;
+  color: var(--color-gris-claro);
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.navLink:hover {
+  color: var(--acent-color);
+}
+
+/* ---------- Estilos Carrito ---------- */
+.cart {
+  position: relative;
+}
+
+.cartLink {
+  position: relative;
+  color: var(--color-gris-claro);
+  font-size: 1.3em;
+  text-decoration: none;
+}
+
+.cartLink:hover {
+  color: var(--acent-color);
+}
+
+.cartNumber {
+  position: absolute;
+  top: -16px;
+  right: -10px;
+  background-color: var(--acent-color);
+  color: var(--color-black);
+  font-size: 0.5em;
+  border-radius: 50%;
+  padding: 2px 5px;
+  min-width: 16px;
+  text-align: center;
+}
+
+/* ---------- Estilos Responsive ---------- */
+@media (max-width: 768px) {
+  .nav {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .navList {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* En móviles, el carrito baja a la esquina inferior derecha */
+
+
+  
+
+}

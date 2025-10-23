@@ -1,0 +1,29 @@
+/* Estilos globales */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Variables */
+
+:root { 
+  --color-maiz: #201d13; 
+  --acent-color: #f8c22e; 
+  --color-white: rgba(255, 255, 255, 0.95); 
+  --color-blanco-crema: #F5F0E6; 
+  --color-gris-claro: #D3D3D3; 
+  --color-black: #2E2E2E; 
+  --blackground-color: #776b8d; /* Violeta claro */
+}
+
+
+.app {
+  font-family: calibri;
+  background-color: var(--color-blanco-crema);
+  color: var(--color-black);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+

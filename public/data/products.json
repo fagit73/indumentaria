@@ -1,0 +1,148 @@
+[
+  {
+
+    "id": "1",
+    "name": "Set",
+    "description": " Tops y Calza - Talle S, M, L ",
+    "images": ["https://i.postimg.cc/MGg5h34s/SETS1.png "],
+    "price": 20000,
+    "stock": 10,
+    "category": "set"    
+  },
+  {
+    "id": "2",
+    "name": "Set",
+    "description": " Tops y Calza - Talle S, M, L ",
+    "images": ["https://i.postimg.cc/RFfd9Qxm/SETS2.png"],
+    "price": 35000,
+    "stock": 10,
+    "category": "set"
+  },
+  {
+    "id": "3",
+    "name": "Set",
+    "description": " Tops y Calza - Talle S, M, L ",
+    "images": ["https://i.postimg.cc/9MTbVtHQ/SETS3.png"],
+    "price": 33000,
+    "stock": 10,
+    "category": "set"
+  },
+  {
+
+    "id": "4",
+    "name": "Set",
+    "description": " Tops y Calza - Talle S, M, L ",
+    "images": ["https://i.postimg.cc/mDMjRNW2/SETS4.png"],
+    "price": 30000,
+    "stock": 10,
+    "category": "set"
+    },
+    {
+    "id": "5",
+    "name": "Calza",
+    "description": "Calza Larga",
+    "images": ["https://i.postimg.cc/tTVSJGWp/LARGAS1.png"],
+    "price": 20000,
+    "stock": 10,
+    "category": "calzas"     
+    },
+    {
+    "id": "6",
+    "name": "Calza",
+    "description": "Calza Larga",
+    "images": ["https://i.postimg.cc/mkfdFpy7/LARGAS2.png"],
+    "price": 28000,
+    "stock": 10,
+    "category": "calzas"      
+    },
+    {
+    "id": "7",
+    "name": "Calza",
+    "description": "Calza Larga",
+    "images": ["https://i.postimg.cc/Y06dNNdR/LARGAS3.png"],
+    "price": 25000,
+    "stock": 10,
+    "category": "calzas"      
+
+    },
+    {
+    "id": "8",
+    "name": "Calza",
+    "description": "Calza Larga",
+    "images": ["https://i.postimg.cc/sf7HRy31/LARGAS4.png"],
+    "price": 25000,
+    "stock": 10,
+    "category": "calzas"  
+     
+    },
+    {
+    "id": "9",
+    "name": "Remera",
+    "description": "Remera Sport",
+    "images": ["https://i.postimg.cc/K8qJ585F/REME1.png"],
+    "price": 18000,
+    "stock": 10,
+    "category": "remeras"
+    },
+    {
+    "id": "10",
+    "name": "Remera",
+    "description": "Remera Sport",
+    "images": ["https://i.postimg.cc/0NhnLX3z/REME2.png"],
+    "price": 18000,
+    "stock": 10,
+    "category": "remeras"
+
+      
+    },
+    {
+    "id": "11",
+    "name": "Remera",
+    "description": "Remera Sport",
+    "images": ["https://i.postimg.cc/9fsbvgS9/REME3.png"],
+    "price": 15000,
+    "stock": 10,
+    "category": "remeras"     
+    },
+    {
+    "id": "12",
+    "name": "Remera",
+    "description": "Remera Sport",
+    "images": ["https://i.postimg.cc/hGNsHZw9/REME4.png"],
+    "price": 15000,
+    "stock": 10,
+    "category": "remeras"     
+
+    },
+    {
+     "id": "13",
+    "name": "Medias",
+    "description": "Media Sport",
+    "images": ["https://i.postimg.cc/02vWk3NC/MEDIAS1.png"],
+    "price": 8000,
+    "stock": 10,
+    "category": "medias"     
+
+    },
+    {
+     "id": "14",
+    "name": "Medias",
+    "description": "Media Sport",
+    "images": ["https://i.postimg.cc/BQ3YSyvd/MEDIAS2.png"],
+    "price": 8000,
+    "stock": 10,
+    "category": "medias"    
+      
+    },
+    {
+     "id": "15",
+    "name": "Medias",
+    "description": "Media Sport",
+    "images": ["https://i.postimg.cc/wTkW7VyR/MEDIAS3.png"],
+    "price": 8000,
+    "stock": 10,
+    "category": "medias"  
+    
+    }
+  
+]

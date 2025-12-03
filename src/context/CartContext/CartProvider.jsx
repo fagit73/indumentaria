@@ -1,37 +1,227 @@
-import { useState } from "react";
+/*import { useState } from "react";
 import { CartContext } from "./CartContext";
+import { toast } from 'react-toastify';
+
 
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
 
-  const exists= (id)=>{
-    const exist = cart.some((p)=> p.id === id);  
+  //  Verifica si un producto ya existe en el carrito
+  const exists = (id) => {
+    const exist = cart.some((p) => p.id === id);
     return exist;
-  }
+  };
 
+  //  Agregar un producto al carrito
   const addItem = (item) => {
-    if (exists(item.id)){
-        alert(`${item.name} ya existe en el carrito `);
-        return;
+    if (exists(item.id)) {
+      // Si el producto ya existe, actualiza su cantidad
+      const updatedCart = cart.map((p) => {
+        if (p.id === item.id) {
+          // Evita mutar el objeto directamente, retorna una copia con la nueva cantidad
+          return { ...p, quantity: p.quantity + item.quantity };
+        } else {
+          return p;
+        }
+      });
+      setCart(updatedCart);
+      toast.success(`✅ ${item.name} agregado al carrito`, {
+        position: "top-right",
+        autoClose: 2500,
+      });
+    } else {
+      // Si no existe, lo agrega al array del carrito
+      setCart([...cart, item]);
+      toast.success(`✅ ${item.name} agregado al carrito`, {
+        position: "top-right",
+        autoClose: 2500,
+      });
     }
-    setCart([...cart, item]);
-    alert(`${item.name} agregado al carrito `);
-    console.log(cart);
   };
 
-  const clearCart=()=>{
-    setCart([]);
-  }
+  //  Eliminar un producto del carrito
+  const deleteItem = (id) => {
+    const filteredCart = cart.filter((p) => p.id !== id);
+    setCart(filteredCart);
+    toast.info("🗑️ Producto eliminado del carrito", {
+      position: "top-right",
+      autoClose: 2000,
+    });
+  };
 
-  const getTotalItems=()=>{
-    if (cart.length){
-      return cart.length;
+  //  Vaciar completamente el carrito
+  const clearCart = () => {
+    if (cart.length > 0) {
+      setCart([]);
+      toast.warning(" Carrito vaciado completamente", {
+        position: "top-right",
+        autoClose: 2000,
+      });
     }
   };
 
-  const values = { cart, addItem, clearCart, getTotalItems };
-  
+  //  Obtener el total de productos en el carrito
+  const getTotalItems = () => {
+    const totalItems = cart.reduce((acc, p) => acc + p.quantity, 0);
+    return totalItems;
+  };
+
+  // Calcular el total a pagar del carrito
+  const total = () => {
+    const total = cart.reduce((acc, p) => acc + p.price * p.quantity, 0);
+    return Math.round(total * 100) / 100; // redondea a 2 decimales
+  };
+
+  const checkout = () => {
+    const ok = confirm("Esta seguro que quiere realizar la compra?");
+    if (ok) {
+      toast.success("🎉 ¡Compra realizada con éxito!", {
+        position: "top-center",
+        autoClose: 4000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+      });
+      clearCart();
+    }
+  };
+
+  //  Valores y funciones que se comparten mediante el contexto
+  const values = { cart, addItem, clearCart, getTotalItems, deleteItem, total, checkout };
+
   return (
-    <CartContext.Provider value={ values }>{children}</CartContext.Provider>
+    <CartContext.Provider value={values}>
+      {children}
+    </CartContext.Provider>
   );
 };
+
+*/
+
+
+
+
+
+
+
+
+
+import { useState } from "react";
+import { CartContext } from "./CartContext";
+import { toast } from 'react-toastify';
+
+export const CartProvider = ({ children }) => {
+  const [cart, setCart] = useState([]);
+
+  //  Verifica si un producto ya existe en el carrito
+  const exists = (id) => {
+    const exist = cart.some((p) => p.id === id);
+    return exist;
+  };
+
+  //  Agregar un producto al carrito
+  const addItem = (item) => {
+    if (exists(item.id)) {
+      // Si el producto ya existe, actualiza su cantidad
+      const updatedCart = cart.map((p) => {
+        if (p.id === item.id) {
+          return { ...p, quantity: p.quantity + item.quantity };
+        } else {
+          return p;
+        }
+      });
+      setCart(updatedCart);
+
+      toast.success(`🛍️ ${item.name} actualizado en el carrito`, {
+        position: "bottom-center",
+        autoClose: 2000,
+        theme: "dark",
+        hideProgressBar: false,
+        pauseOnHover: true,
+        closeOnClick: true,
+      });
+    } else {
+      // Si no existe, lo agrega al array del carrito
+      setCart([...cart, item]);
+
+      toast.success(`🛒 ${item.name} agregado`, {
+        position: "bottom-center",
+        autoClose: 2000,
+        theme: "dark",
+        hideProgressBar: false,
+        pauseOnHover: true,
+        closeOnClick: true,
+      });
+    }
+  };
+
+  //  Eliminar un producto del carrito
+  const deleteItem = (id) => {
+    const filteredCart = cart.filter((p) => p.id !== id);
+    setCart(filteredCart);
+
+    toast.warning("❗ Producto eliminado", {
+      position: "bottom-right",
+      autoClose: 1800,
+      theme: "dark",
+      hideProgressBar: false,
+      pauseOnHover: true,
+      closeOnClick: true,
+    });
+  };
+
+  //  Vaciar completamente el carrito
+  const clearCart = () => {
+    if (cart.length > 0) {
+      setCart([]);
+
+      toast.error("🗑️ Carrito vaciado", {
+        position: "bottom-right",
+        autoClose: 2000,
+        theme: "dark",
+        hideProgressBar: false,
+        pauseOnHover: true,
+        closeOnClick: true,
+      });
+    }
+  };
+
+  //  Obtener el total de productos en el carrito
+  const getTotalItems = () => {
+    const totalItems = cart.reduce((acc, p) => acc + p.quantity, 0);
+    return totalItems;
+  };
+
+  // Calcular el total a pagar del carrito
+  const total = () => {
+    const total = cart.reduce((acc, p) => acc + p.price * p.quantity, 0);
+    return Math.round(total * 100) / 100; 
+  };
+
+  const checkout = () => {
+    const ok = confirm("Esta seguro que quiere realizar la compra?");
+    if (ok) {
+      toast.success("🎉 Compra realizada con éxito", {
+        position: "top-center",
+        autoClose: 3500,
+        theme: "dark",
+        hideProgressBar: false,
+        pauseOnHover: true,
+        draggable: true,
+        closeOnClick: true,
+      });
+      clearCart();
+    }
+  };
+
+  //  Valores y funciones que se comparten mediante el contexto
+  const values = { cart, addItem, clearCart, getTotalItems, deleteItem, total, checkout };
+
+  return (
+    <CartContext.Provider value={values}>
+      {children}
+    </CartContext.Provider>
+  );
+};
+

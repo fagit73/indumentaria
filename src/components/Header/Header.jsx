@@ -7,7 +7,7 @@ const Header = () => {
   return (
     <header className={styles.header}>
         <Link to="/">
-        <img src={logo} alt="Ro.Less"  />
+        <img src={logo} alt="Roless Logo"  />
         </Link>
         <Nav/>
        

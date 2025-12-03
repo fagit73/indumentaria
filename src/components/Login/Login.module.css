@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+
+.formContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 85vh;
+  background-color: var(--color-blanco-crema);
+  font-family: 'Montserrat', sans-serif;
+}
+
+
+/* === NUEVA TARJETA DEL FORMULARIO — DISEÑO DIFERENTE === */
+.formBox {
+  background: linear-gradient(160deg, #f7e8ff, #ece0ff);
+  border: none;
+  border-radius: 22px;           /* borde más grande */
+  padding: 1.8rem 1.6rem;
+  width: 100%;
+  max-width: 320px;              /* MUCHO más pequeño */
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  box-shadow: 0 10px 25px rgba(110, 0, 180, 0.15); 
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Nueva animación suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Título rediseñado === */
+.formBox h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.3rem;                /* más chico */
+  font-weight: 700;
+  color: #3a2b46;                   /* violeta oscuro suave */
+  text-align: center;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.2rem;
+}
+
+/* === Inputs modernos estilo minimal === */
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inputGroup label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4c3c5c;
+}
+
+.inputGroup input,
+.inputGroup textarea,
+.inputGroup select {
+  padding: 0.55rem 0;
+  border: none;                          /* QUITAMOS EL BORDE CUADRADO */
+  border-bottom: 2px solid #bda7ff;      /* línea inferior moderna */
+  background: transparent;
+  font-size: 0.95rem;
+  color: #3c2f50;
+  border-radius: 0;
+  transition: 0.3s ease;
+}
+
+.inputGroup input:focus,
+.inputGroup textarea:focus,
+.inputGroup select:focus {
+  border-bottom-color: #8a63ff;          /* violeta más fuerte */
+  outline: none;
+  box-shadow: 0 6px 15px rgba(161, 120, 255, 0.274);
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* === Botón totalmente distinto === */
+.buttonBase,
+.btnBlack {
+  width: 100%;
+  background: #6e4bff;
+  color: white;
+  border: none;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;                   /* botón redondeado */
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.25s ease;
+  margin-top: 0.5rem;
+}
+
+.btnBlack:hover {
+  background: #a78bfa;                   /* violeta suave */
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* === Responsive === */
+@media (max-width: 480px) {
+  .formBox {
+    max-width: 300px;
+    padding: 1.4rem 1.2rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
